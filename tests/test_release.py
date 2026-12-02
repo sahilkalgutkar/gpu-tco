@@ -7,7 +7,7 @@ import pytest
 from gputco import model as model_module
 from gputco.checks import FAIL, PASS
 from gputco.inputs import load
-from gputco.release import build, dumps, latest_release, replay, system_costs
+from gputco.release import build, dumps, first_difference, latest_release, replay, system_costs
 from tests.conftest import INPUTS, REPO
 
 PUBLISHED = REPO / "releases" / "2026.12.0.json"
@@ -35,7 +35,8 @@ def test_build_is_deterministic():
 
 
 def test_published_release_matches_the_committed_inputs(published):
-    assert dumps(build(load(INPUTS))) == PUBLISHED.read_text()
+    # Equal up to last-bit float rounding, which differs between platforms' maths libraries.
+    assert first_difference(json.loads(dumps(build(load(INPUTS)))), published) is None
 
 
 def test_replaying_the_published_release_reproduces_it(published):

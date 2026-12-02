@@ -278,5 +278,38 @@ def build(inputs: ModelInputs, previous: dict[str, Any] | None = None) -> dict[s
     return release
 
 
+# Generated files are compared as JSON, with floats allowed to differ by this much. The model
+# uses exp, log1p and expm1, which come from the platform's maths library and can round the
+# last bit differently on Linux and macOS; a file generated on one has to check clean on the
+# other. This is far below anything the numbers are used for (the dashboard's own parity
+# test allows 1e-9) and far above that rounding (about 2e-14 at worst).
+FLOAT_TOLERANCE = 1e-12
+
+
+def first_difference(a: Any, b: Any, path: str = "$") -> str | None:
+    """Where two parsed JSON documents differ, or None if they match within FLOAT_TOLERANCE."""
+    if isinstance(a, float) or isinstance(b, float):
+        numbers = all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in (a, b))
+        if numbers and math.isclose(a, b, rel_tol=FLOAT_TOLERANCE, abs_tol=FLOAT_TOLERANCE):
+            return None
+        return f"{path}: {a!r} != {b!r}"
+    if type(a) is not type(b):
+        return f"{path}: {a!r} != {b!r}"
+    if isinstance(a, dict):
+        if a.keys() != b.keys():
+            return f"{path}: keys differ: {sorted(a.keys() ^ b.keys())}"
+        pairs = [(a[k], b[k], f"{path}.{k}") for k in a]
+    elif isinstance(a, list):
+        if len(a) != len(b):
+            return f"{path}: {len(a)} items != {len(b)}"
+        pairs = [(x, y, f"{path}[{i}]") for i, (x, y) in enumerate(zip(a, b, strict=True))]
+    else:
+        return None if a == b else f"{path}: {a!r} != {b!r}"
+    for x, y, where in pairs:
+        if (found := first_difference(x, y, where)) is not None:
+            return found
+    return None
+
+
 def dumps(release: dict[str, Any]) -> str:
     return json.dumps(release, indent=2, ensure_ascii=False) + "\n"
