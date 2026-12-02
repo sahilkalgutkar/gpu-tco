@@ -47,6 +47,24 @@ def test_vectors_are_deterministic_and_cover_every_system(tmp_path, capsys):
     assert "out of date" in capsys.readouterr().out
 
 
+def test_up_to_date_checks_allow_last_bit_rounding_only(tmp_path, capsys):
+    # Linux and macOS round exp/log1p/expm1 differently in the last bit, so a file made on
+    # one must check clean on the other. A difference anyone could act on must still fail.
+    out = tmp_path / "vectors.json"
+    assert run("vectors", "--out", str(out)) == 0
+    doc = json.loads(out.read_text())
+
+    def check_with(factor):
+        changed = json.loads(json.dumps(doc))
+        changed["cases"][6]["cost"]["per_gpu_hour_total"] *= factor
+        out.write_text(json.dumps(changed))
+        return run("vectors", "--out", str(out), "--check")
+
+    assert check_with(1 + 2e-14) == 0  # the largest platform difference seen
+    assert check_with(1 + 1e-9) == 1
+    assert "$.cases[6].cost.per_gpu_hour_total" in capsys.readouterr().out
+
+
 def test_committed_vectors_match_the_inputs(capsys):
     committed = REPO / "dashboard" / "data" / "parity-vectors.json"
     assert run("vectors", "--out", str(committed), "--check") == 0
