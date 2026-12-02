@@ -1,0 +1,1470 @@
+{
+  "schema_version": 1,
+  "generated_by": "gputco 0.1.0",
+  "model": {
+    "version": "2026.12.0",
+    "as_of": "2026-12-01",
+    "methodology_version": 1
+  },
+  "changes": [],
+  "inputs": {
+    "global": {
+      "electricity_usd_per_kwh": {
+        "label": "Electricity price",
+        "value": 0.08948333,
+        "unit": "USD/kWh",
+        "confidence": "quoted",
+        "range": [
+          0.0829,
+          0.0977
+        ],
+        "sources": [
+          {
+            "title": "EIA Electric Power Monthly, Table 5.3: Average Price of Electricity to Ultimate Customers, industrial sector",
+            "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_03",
+            "accessed": "2026-12-01",
+            "note": "US industrial average, cents/kWh, the twelve most recent months (Oct 2025 to Sep 2026). The mean smooths out the summer peak. The range is the lowest and highest month, not the spread between states, which is much wider."
+          }
+        ],
+        "observations": [
+          {
+            "label": "2025-10",
+            "value": 8.53
+          },
+          {
+            "label": "2025-11",
+            "value": 8.29
+          },
+          {
+            "label": "2025-12",
+            "value": 8.4
+          },
+          {
+            "label": "2026-01",
+            "value": 9.29
+          },
+          {
+            "label": "2026-02",
+            "value": 8.94
+          },
+          {
+            "label": "2026-03",
+            "value": 8.56
+          },
+          {
+            "label": "2026-04",
+            "value": 8.6
+          },
+          {
+            "label": "2026-05",
+            "value": 8.68
+          },
+          {
+            "label": "2026-06",
+            "value": 9.16
+          },
+          {
+            "label": "2026-07",
+            "value": 9.77
+          },
+          {
+            "label": "2026-08",
+            "value": 9.64
+          },
+          {
+            "label": "2026-09",
+            "value": 9.52
+          }
+        ],
+        "derive": {
+          "op": "mean",
+          "scale": 0.01
+        }
+      },
+      "pue": {
+        "label": "PUE",
+        "value": 1.54,
+        "unit": "ratio",
+        "confidence": "quoted",
+        "range": null,
+        "sources": [
+          {
+            "title": "Uptime Institute Global Data Center Survey 2025",
+            "url": "https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2025",
+            "accessed": "2026-12-01",
+            "note": "Global average annual PUE, flat at 1.54 for the sixth year running. It averages every facility age and size, so it is conservative for a new liquid-cooled AI hall."
+          }
+        ]
+      },
+      "power_load_factor": {
+        "label": "Average power draw / max",
+        "value": 0.8,
+        "unit": "fraction",
+        "confidence": "assumption",
+        "range": [
+          0.6,
+          0.95
+        ],
+        "sources": [
+          {
+            "title": "Assumption",
+            "note": "Average draw as a share of the datasheet maximum. Training runs sit close to the cap; inference and idle hours draw less. I found no public fleet-wide measurement."
+          }
+        ]
+      },
+      "colo_usd_per_kw_month": {
+        "label": "Colocation rent",
+        "value": 196.25,
+        "unit": "USD/kW/month",
+        "confidence": "quoted",
+        "range": null,
+        "sources": [
+          {
+            "title": "CBRE North America Data Center Trends H2 2025",
+            "url": "https://www.cbre.com/insights/books/north-america-data-center-trends-h2-2025",
+            "accessed": "2026-12-01",
+            "note": "Average asking rate for a 250-500 kW wholesale requirement in primary markets, up 6.6% year on year. The same page also gives $195.94 (+6.5%) in another section; the model uses the headline figure and the difference moves cost by well under a cent. Charged on provisioned IT kW, so it applies to the datasheet maximum, not average draw."
+          }
+        ]
+      },
+      "cost_of_capital": {
+        "label": "Cost of capital",
+        "value": 0.0853,
+        "unit": "fraction/year",
+        "confidence": "estimate",
+        "range": [
+          0.059,
+          0.12
+        ],
+        "sources": [
+          {
+            "title": "Federal Reserve Bank of New York: Secured Overnight Financing Rate",
+            "url": "https://www.newyorkfed.org/markets/reference-rates/sofr",
+            "accessed": "2026-12-01",
+            "note": "SOFR was 4.03% on 2026-11-30."
+          },
+          {
+            "title": "CoreWeave closes $3.1 billion loan facility (DDTL 5.0), May 18 2026",
+            "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-3-1-Billion-Loan-Facility-Expanding-Access-to-Public-Markets-for-GPU-Backed-Financing/default.aspx",
+            "accessed": "2026-12-01",
+            "note": "GPU-backed delayed draw term loan priced at SOFR + 4.50%, ~5.5 year maturity, rated Ba2/BB+. The low end of the range is CoreWeave's investment-grade fixed tranche (~5.9%, backed by a Meta contract); the high end is an unrated borrower."
+          }
+        ],
+        "observations": [
+          {
+            "label": "SOFR, 2026-11-30",
+            "value": 4.03
+          },
+          {
+            "label": "CoreWeave DDTL 5.0 spread",
+            "value": 4.5
+          }
+        ],
+        "derive": {
+          "op": "sum",
+          "scale": 0.01
+        }
+      },
+      "useful_life_years": {
+        "label": "Useful life",
+        "value": 6.0,
+        "unit": "years",
+        "confidence": "quoted",
+        "range": [
+          4.0,
+          6.0
+        ],
+        "sources": [
+          {
+            "title": "Wccftech: CoreWeave depreciates its GPUs over 6 years, Nebius over 4",
+            "url": "https://wccftech.com/coreweave-crwv-depreciates-its-gpus-over-6-years-while-its-competitor-nebius-uses-a-4-year-depreciation-period",
+            "accessed": "2026-12-01",
+            "note": "CoreWeave extended the accounting life of its computing equipment from five to six years from January 2023; Nebius uses four. The range runs from Nebius to CoreWeave. Whether a GPU earns its keep for six years is the most argued-over number in the model."
+          }
+        ]
+      },
+      "residual_value_fraction": {
+        "label": "Residual value",
+        "value": 0.0,
+        "unit": "fraction",
+        "confidence": "assumption",
+        "range": [
+          0.0,
+          0.1
+        ],
+        "sources": [
+          {
+            "title": "American Compute: HGX H100 server value (Oct 2026)",
+            "url": "https://www.amcompute.com/gpu-server-values/h100",
+            "accessed": "2026-12-01",
+            "note": "Resale value at the end of the useful life, as a share of the price new. American Compute puts an H100 server at 2-6% of its price new after three years (16-46% for B200, which has no used sales yet). After six years, zero is the cautious choice."
+          }
+        ]
+      },
+      "network_capex_fraction": {
+        "label": "Network capex / server price",
+        "value": 0.1,
+        "unit": "fraction",
+        "confidence": "assumption",
+        "range": [
+          0.05,
+          0.2
+        ],
+        "sources": [
+          {
+            "title": "Assumption",
+            "note": "Scale-out fabric (InfiniBand or Ethernet switches, optics, cabling) as a share of the server price. The server prices below exclude the fabric. Rail-optimised 800G fabrics sit at the high end of the range."
+          }
+        ]
+      },
+      "other_capex_fraction": {
+        "label": "Other capex / server price",
+        "value": 0.05,
+        "unit": "fraction",
+        "confidence": "assumption",
+        "range": [
+          0.02,
+          0.1
+        ],
+        "sources": [
+          {
+            "title": "Assumption",
+            "note": "Installation, racks and PDUs, storage share and spares. Data Gravity's GB300 NVL72 estimate goes from ~$5.0M to buy to ~$5.7M to deploy (+14%), which is close to network + other here (+15%)."
+          }
+        ]
+      },
+      "annual_support_fraction": {
+        "label": "Support & ops / capex",
+        "value": 0.03,
+        "unit": "fraction/year",
+        "confidence": "assumption",
+        "range": [
+          0.01,
+          0.06
+        ],
+        "sources": [
+          {
+            "title": "Assumption",
+            "note": "Hardware support contracts, software licences and operations staff per year, as a share of capex."
+          }
+        ]
+      },
+      "utilization": {
+        "label": "Utilization (hours sold)",
+        "value": 0.85,
+        "unit": "fraction",
+        "confidence": "assumption",
+        "range": [
+          0.6,
+          0.95
+        ],
+        "sources": [
+          {
+            "title": "Assumption",
+            "note": "Share of hours a GPU is sold. The model divides annual cost by sold hours, so this is the input that turns a cost of owning into a price floor."
+          }
+        ]
+      }
+    },
+    "systems": {
+      "hgx-h100": {
+        "name": "HGX H100 8-GPU server",
+        "gpu": "NVIDIA H100 SXM",
+        "vendor": "NVIDIA",
+        "fields": {
+          "gpus_per_system": {
+            "label": "GPUs per system",
+            "value": 8.0,
+            "unit": "count",
+            "confidence": "quoted",
+            "range": null,
+            "sources": [
+              {
+                "title": "NVIDIA DGX H100/H200 User Guide: Introduction",
+                "url": "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html",
+                "accessed": "2026-12-01"
+              }
+            ]
+          },
+          "system_price_usd": {
+            "label": "System price",
+            "value": 195000.0,
+            "unit": "USD",
+            "confidence": "estimate",
+            "range": null,
+            "sources": [
+              {
+                "title": "American Compute: HGX H100 server value (Oct 2026)",
+                "url": "https://www.amcompute.com/gpu-server-values/h100",
+                "accessed": "2026-12-01",
+                "note": "$195,000 per node ($24,400 per GPU) in October 2026, against an orderly liquidation value of $173,000. NVIDIA publishes no list price, and H100 prices have fallen since launch, so this is today's cost of a node rather than what 2023 buyers paid."
+              }
+            ]
+          },
+          "system_power_kw": {
+            "label": "System power (max)",
+            "value": 10.2,
+            "unit": "kW",
+            "confidence": "quoted",
+            "range": null,
+            "sources": [
+              {
+                "title": "NVIDIA DGX H100/H200 User Guide: Introduction",
+                "url": "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html",
+                "accessed": "2026-12-01",
+                "note": "10.2 kW max for DGX H100. OEM HGX H100 servers use the same baseboard; their nameplates vary with CPUs and fans."
+              }
+            ]
+          }
+        }
+      },
+      "hgx-b200": {
+        "name": "HGX B200 8-GPU server",
+        "gpu": "NVIDIA B200",
+        "vendor": "NVIDIA",
+        "fields": {
+          "gpus_per_system": {
+            "label": "GPUs per system",
+            "value": 8.0,
+            "unit": "count",
+            "confidence": "quoted",
+            "range": null,
+            "sources": [
+              {
+                "title": "NVIDIA DGX B200",
+                "url": "https://www.nvidia.com/en-us/data-center/dgx-b200/",
+                "accessed": "2026-12-01"
+              }
+            ]
+          },
+          "system_price_usd": {
+            "label": "System price",
+            "value": 415000.0,
+            "unit": "USD",
+            "confidence": "estimate",
+            "range": [
+              360000.0,
+              470000.0
+            ],
+            "sources": [
+              {
+                "title": "American Compute: HGX B200 server value and residual value (Oct 2026)",
+                "url": "https://www.amcompute.com/gpu-server-values/b200",
+                "accessed": "2026-12-01",
+                "note": "$360K-$470K new (October 2026 Rack Report, data through August 2026); the model uses the midpoint. Whole node in a standard configuration: CPUs, memory, storage, node NICs. No fabric, racks, installation or support, which the global capex fractions add."
+              }
+            ]
+          },
+          "system_power_kw": {
+            "label": "System power (max)",
+            "value": 14.3,
+            "unit": "kW",
+            "confidence": "quoted",
+            "range": null,
+            "sources": [
+              {
+                "title": "NVIDIA DGX B200",
+                "url": "https://www.nvidia.com/en-us/data-center/dgx-b200/",
+                "accessed": "2026-12-01",
+                "note": "System Power Usage ~14.3 kW max."
+              }
+            ]
+          }
+        }
+      },
+      "gb200-nvl72": {
+        "name": "GB200 NVL72 rack",
+        "gpu": "NVIDIA GB200 (Blackwell)",
+        "vendor": "NVIDIA",
+        "fields": {
+          "gpus_per_system": {
+            "label": "GPUs per system",
+            "value": 72.0,
+            "unit": "count",
+            "confidence": "quoted",
+            "range": null,
+            "sources": [
+              {
+                "title": "NVIDIA GB200 NVL72",
+                "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+                "accessed": "2026-12-01",
+                "note": "72 Blackwell GPUs and 36 Grace CPUs in one NVLink domain."
+              }
+            ]
+          },
+          "system_price_usd": {
+            "label": "System price",
+            "value": 3000000.0,
+            "unit": "USD",
+            "confidence": "estimate",
+            "range": [
+              2800000.0,
+              3400000.0
+            ],
+            "sources": [
+              {
+                "title": "Data Gravity: How Much Does an NVIDIA NVL72 Cost? (Aug 31 2026)",
+                "url": "https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost",
+                "accessed": "2026-12-01",
+                "note": "The article cites Barron's (~$3M per GB200 NVL72 rack) and Tom's Hardware ($2.8-3.4M depending on configuration). I have not read those two sources directly."
+              }
+            ]
+          },
+          "system_power_kw": {
+            "label": "System power (max)",
+            "value": 120.0,
+            "unit": "kW",
+            "confidence": "quoted",
+            "range": [
+              120.0,
+              132.0
+            ],
+            "sources": [
+              {
+                "title": "NVIDIA DGX GB Rack Scale Systems User Guide: Hardware",
+                "url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+                "accessed": "2026-12-01",
+                "note": "\"The rack power consumption is approximately 120kW.\" OEM datasheets quote up to 132 kW (HPE, Supermicro), which is the top of the range."
+              }
+            ]
+          }
+        }
+      },
+      "gb300-nvl72": {
+        "name": "GB300 NVL72 rack",
+        "gpu": "NVIDIA GB300 (Blackwell Ultra)",
+        "vendor": "NVIDIA",
+        "fields": {
+          "gpus_per_system": {
+            "label": "GPUs per system",
+            "value": 72.0,
+            "unit": "count",
+            "confidence": "quoted",
+            "range": null,
+            "sources": [
+              {
+                "title": "Data Gravity: How Much Does an NVIDIA NVL72 Cost? (Aug 31 2026)",
+                "url": "https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost",
+                "accessed": "2026-12-01",
+                "note": "72 Blackwell Ultra GPUs and 36 Grace CPUs per rack."
+              }
+            ]
+          },
+          "system_price_usd": {
+            "label": "System price",
+            "value": 5000000.0,
+            "unit": "USD",
+            "confidence": "estimate",
+            "range": [
+              5000000.0,
+              6500000.0
+            ],
+            "sources": [
+              {
+                "title": "Data Gravity: How Much Does an NVIDIA NVL72 Cost? (Aug 31 2026)",
+                "url": "https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost",
+                "accessed": "2026-12-01",
+                "note": "Just under $5.0M from recent GB300 NVL72 purchase orders the author reviewed (without an in-rack CDU, which adds ~$32K). Media reports of $6-6.5M set the top of the range."
+              }
+            ]
+          },
+          "system_power_kw": {
+            "label": "System power (max)",
+            "value": 135.0,
+            "unit": "kW",
+            "confidence": "estimate",
+            "range": null,
+            "sources": [
+              {
+                "title": "Spheron: NVIDIA MGX 1.2 explained, citing Lenovo's GB300 NVL72 product guide",
+                "url": "https://www.spheron.network/blog/nvidia-mgx-1-2-explained-what-250kw-open-racks-mean-for-gb300/",
+                "accessed": "2026-12-01",
+                "note": "135 kW TDP with workload peaks to 155 kW, per Lenovo's product guide as quoted by Spheron. Secondary source: replace with an NVIDIA or OEM figure when one is published."
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "results": {
+    "systems": [
+      {
+        "id": "hgx-h100",
+        "name": "HGX H100 8-GPU server",
+        "gpu": "NVIDIA H100 SXM",
+        "cost": {
+          "capex_per_gpu": 28031.250000000004,
+          "annual_per_gpu": {
+            "depreciation": 4671.875000000001,
+            "financing": 1489.5410741588857,
+            "power": 1231.3092333326401,
+            "colocation": 3002.6249999999995,
+            "support": 840.9375000000001
+          },
+          "annual_total_per_gpu": 11236.287807491526,
+          "opex_annual_per_gpu": 5074.871733332639,
+          "sold_hours_per_year": 7446.0,
+          "per_gpu_hour": {
+            "depreciation": 0.6274341928552244,
+            "financing": 0.20004580636031236,
+            "power": 0.16536519384,
+            "colocation": 0.40325342465753417,
+            "support": 0.11293815471394039
+          },
+          "per_gpu_hour_total": 1.5090367724270113
+        },
+        "sensitivity": [
+          {
+            "key": "utilization",
+            "label": "Utilization (hours sold)",
+            "unit": "fraction",
+            "base_value": 0.85,
+            "low_value": 0.6,
+            "high_value": 0.95,
+            "base_cost": 1.5090367724270113,
+            "cost_at_low": 2.137802094271599,
+            "cost_at_high": 1.3501907963820627,
+            "range_basis": "range"
+          },
+          {
+            "key": "system_price_usd",
+            "label": "System price",
+            "unit": "USD",
+            "base_value": 195000.0,
+            "low_value": 156000.0,
+            "high_value": 234000.0,
+            "base_cost": 1.5090367724270113,
+            "cost_at_low": 1.3209531416411158,
+            "cost_at_high": 1.6971204032129068,
+            "range_basis": "±20%"
+          },
+          {
+            "key": "useful_life_years",
+            "label": "Useful life",
+            "unit": "years",
+            "base_value": 6.0,
+            "low_value": 4.0,
+            "high_value": 6.0,
+            "base_cost": 1.5090367724270113,
+            "cost_at_low": 1.831607335535364,
+            "cost_at_high": 1.5090367724270113,
+            "range_basis": "range"
+          },
+          {
+            "key": "system_power_kw",
+            "label": "System power (max)",
+            "unit": "kW",
+            "base_value": 10.2,
+            "low_value": 8.16,
+            "high_value": 12.239999999999998,
+            "base_cost": 1.5090367724270113,
+            "cost_at_low": 1.3953130487275047,
+            "cost_at_high": 1.622760496126518,
+            "range_basis": "±20%"
+          },
+          {
+            "key": "annual_support_fraction",
+            "label": "Support & ops / capex",
+            "unit": "fraction/year",
+            "base_value": 0.03,
+            "low_value": 0.01,
+            "high_value": 0.06,
+            "base_cost": 1.5090367724270113,
+            "cost_at_low": 1.4337446692843845,
+            "cost_at_high": 1.6219749271409516,
+            "range_basis": "range"
+          },
+          {
+            "key": "colo_usd_per_kw_month",
+            "label": "Colocation rent",
+            "unit": "USD/kW/month",
+            "base_value": 196.25,
+            "low_value": 157.0,
+            "high_value": 235.5,
+            "base_cost": 1.5090367724270113,
+            "cost_at_low": 1.4283860874955046,
+            "cost_at_high": 1.589687457358518,
+            "range_basis": "±20%"
+          },
+          {
+            "key": "cost_of_capital",
+            "label": "Cost of capital",
+            "unit": "fraction/year",
+            "base_value": 0.0853,
+            "low_value": 0.059,
+            "high_value": 0.12,
+            "base_cost": 1.5090367724270113,
+            "cost_at_low": 1.4447330623353352,
+            "cost_at_high": 1.5972055671398107,
+            "range_basis": "range"
+          },
+          {
+            "key": "network_capex_fraction",
+            "label": "Network capex / server price",
+            "unit": "fraction",
+            "base_value": 0.1,
+            "low_value": 0.05,
+            "high_value": 0.2,
+            "base_cost": 1.5090367724270113,
+            "cost_at_low": 1.4681490266039907,
+            "cost_at_high": 1.5908122640730527,
+            "range_basis": "range"
+          },
+          {
+            "key": "power_load_factor",
+            "label": "Average power draw / max",
+            "unit": "fraction",
+            "base_value": 0.8,
+            "low_value": 0.6,
+            "high_value": 0.95,
+            "base_cost": 1.5090367724270113,
+            "cost_at_low": 1.4676954739670112,
+            "cost_at_high": 1.5400427462720114,
+            "range_basis": "range"
+          },
+          {
+            "key": "pue",
+            "label": "PUE",
+            "unit": "ratio",
+            "base_value": 1.54,
+            "low_value": 1.2320000000000002,
+            "high_value": 1.8479999999999999,
+            "base_cost": 1.5090367724270113,
+            "cost_at_low": 1.4759637336590112,
+            "cost_at_high": 1.5421098111950113,
+            "range_basis": "±20%"
+          },
+          {
+            "key": "other_capex_fraction",
+            "label": "Other capex / server price",
+            "unit": "fraction",
+            "base_value": 0.05,
+            "low_value": 0.02,
+            "high_value": 0.1,
+            "base_cost": 1.5090367724270113,
+            "cost_at_low": 1.484504124933199,
+            "cost_at_high": 1.5499245182500323,
+            "range_basis": "range"
+          },
+          {
+            "key": "residual_value_fraction",
+            "label": "Residual value",
+            "unit": "fraction",
+            "base_value": 0.0,
+            "low_value": 0.0,
+            "high_value": 0.1,
+            "base_cost": 1.5090367724270113,
+            "cost_at_low": 1.5090367724270113,
+            "cost_at_high": 1.458400854495788,
+            "range_basis": "range"
+          },
+          {
+            "key": "electricity_usd_per_kwh",
+            "label": "Electricity price",
+            "unit": "USD/kWh",
+            "base_value": 0.08948333,
+            "low_value": 0.0829,
+            "high_value": 0.0977,
+            "base_cost": 1.5090367724270113,
+            "cost_at_low": 1.4968707785870115,
+            "cost_at_high": 1.5242211785870112,
+            "range_basis": "range"
+          }
+        ]
+      },
+      {
+        "id": "hgx-b200",
+        "name": "HGX B200 8-GPU server",
+        "gpu": "NVIDIA B200",
+        "cost": {
+          "capex_per_gpu": 59656.25000000001,
+          "annual_per_gpu": {
+            "depreciation": 9942.708333333334,
+            "financing": 3170.048952697118,
+            "power": 1726.2472584957604,
+            "colocation": 4209.5625,
+            "support": 1789.6875000000002
+          },
+          "annual_total_per_gpu": 20838.25454452621,
+          "opex_annual_per_gpu": 7725.49725849576,
+          "sold_hours_per_year": 7446.0,
+          "per_gpu_hour": {
+            "depreciation": 1.335308666845734,
+            "financing": 0.42573851097194704,
+            "power": 0.2318355168541177,
+            "colocation": 0.5653454875100725,
+            "support": 0.2403555600322321
+          },
+          "per_gpu_hour_total": 2.798583742214103
+        },
+        "sensitivity": [
+          {
+            "key": "utilization",
+            "label": "Utilization (hours sold)",
+            "unit": "fraction",
+            "base_value": 0.85,
+            "low_value": 0.6,
+            "high_value": 0.95,
+            "base_cost": 2.798583742214103,
+            "cost_at_low": 3.9646603014699795,
+            "cost_at_high": 2.5039959798757763,
+            "range_basis": "range"
+          },
+          {
+            "key": "useful_life_years",
+            "label": "Useful life",
+            "unit": "years",
+            "base_value": 6.0,
+            "low_value": 4.0,
+            "high_value": 6.0,
+            "base_cost": 2.798583742214103,
+            "cost_at_low": 3.4850800688293155,
+            "cost_at_high": 2.798583742214103,
+            "range_basis": "range"
+          },
+          {
+            "key": "system_price_usd",
+            "label": "System price",
+            "unit": "USD",
+            "base_value": 415000.0,
+            "low_value": 360000.0,
+            "high_value": 470000.0,
+            "base_cost": 2.798583742214103,
+            "cost_at_low": 2.533337596233994,
+            "cost_at_high": 3.063829888194212,
+            "range_basis": "range"
+          },
+          {
+            "key": "annual_support_fraction",
+            "label": "Support & ops / capex",
+            "unit": "fraction/year",
+            "base_value": 0.03,
+            "low_value": 0.01,
+            "high_value": 0.06,
+            "base_cost": 2.798583742214103,
+            "cost_at_low": 2.638346702192615,
+            "cost_at_high": 3.038939302246335,
+            "range_basis": "range"
+          },
+          {
+            "key": "cost_of_capital",
+            "label": "Cost of capital",
+            "unit": "fraction/year",
+            "base_value": 0.0853,
+            "low_value": 0.059,
+            "high_value": 0.12,
+            "base_cost": 2.798583742214103,
+            "cost_at_low": 2.6617322566343824,
+            "cost_at_high": 2.9862250232695478,
+            "range_basis": "range"
+          },
+          {
+            "key": "system_power_kw",
+            "label": "System power (max)",
+            "unit": "kW",
+            "base_value": 14.3,
+            "low_value": 11.440000000000001,
+            "high_value": 17.16,
+            "base_cost": 2.798583742214103,
+            "cost_at_low": 2.639147541341265,
+            "cost_at_high": 2.958019943086941,
+            "range_basis": "±20%"
+          },
+          {
+            "key": "network_capex_fraction",
+            "label": "Network capex / server price",
+            "unit": "fraction",
+            "base_value": 0.1,
+            "low_value": 0.05,
+            "high_value": 0.2,
+            "base_cost": 2.798583742214103,
+            "cost_at_low": 2.7115662318728027,
+            "cost_at_high": 2.972618762896704,
+            "range_basis": "range"
+          },
+          {
+            "key": "colo_usd_per_kw_month",
+            "label": "Colocation rent",
+            "unit": "USD/kW/month",
+            "base_value": 196.25,
+            "low_value": 157.0,
+            "high_value": 235.5,
+            "base_cost": 2.798583742214103,
+            "cost_at_low": 2.6855146447120886,
+            "cost_at_high": 2.9116528397161177,
+            "range_basis": "±20%"
+          },
+          {
+            "key": "other_capex_fraction",
+            "label": "Other capex / server price",
+            "unit": "fraction",
+            "base_value": 0.05,
+            "low_value": 0.02,
+            "high_value": 0.1,
+            "base_cost": 2.798583742214103,
+            "cost_at_low": 2.746373236009323,
+            "cost_at_high": 2.8856012525554036,
+            "range_basis": "range"
+          },
+          {
+            "key": "residual_value_fraction",
+            "label": "Residual value",
+            "unit": "fraction",
+            "base_value": 0.0,
+            "low_value": 0.0,
+            "high_value": 0.1,
+            "base_cost": 2.798583742214103,
+            "cost_at_low": 2.798583742214103,
+            "cost_at_high": 2.6908201220014996,
+            "range_basis": "range"
+          },
+          {
+            "key": "power_load_factor",
+            "label": "Average power draw / max",
+            "unit": "fraction",
+            "base_value": 0.8,
+            "low_value": 0.6,
+            "high_value": 0.95,
+            "base_cost": 2.798583742214103,
+            "cost_at_low": 2.7406248630005736,
+            "cost_at_high": 2.8420529016242506,
+            "range_basis": "range"
+          },
+          {
+            "key": "pue",
+            "label": "PUE",
+            "unit": "ratio",
+            "base_value": 1.54,
+            "low_value": 1.2320000000000002,
+            "high_value": 1.8479999999999999,
+            "base_cost": 2.798583742214103,
+            "cost_at_low": 2.75221663884328,
+            "cost_at_high": 2.844950845584927,
+            "range_basis": "±20%"
+          },
+          {
+            "key": "electricity_usd_per_kwh",
+            "label": "Electricity price",
+            "unit": "USD/kWh",
+            "base_value": 0.08948333,
+            "low_value": 0.0829,
+            "high_value": 0.0977,
+            "base_cost": 2.798583742214103,
+            "cost_at_low": 2.7815274959482212,
+            "cost_at_high": 2.819871684183515,
+            "range_basis": "range"
+          }
+        ]
+      },
+      {
+        "id": "gb200-nvl72",
+        "name": "GB200 NVL72 rack",
+        "gpu": "NVIDIA GB200 (Blackwell)",
+        "cost": {
+          "capex_per_gpu": 47916.66666666667,
+          "annual_per_gpu": {
+            "depreciation": 7986.111111111113,
+            "financing": 2546.224058391258,
+            "power": 1609.5545533760003,
+            "colocation": 3925.0,
+            "support": 1437.5000000000002
+          },
+          "annual_total_per_gpu": 17504.38972287837,
+          "opex_annual_per_gpu": 6972.054553376,
+          "sold_hours_per_year": 7446.0,
+          "per_gpu_hour": {
+            "depreciation": 1.0725370818038025,
+            "financing": 0.3419586433509613,
+            "power": 0.2161636520784314,
+            "colocation": 0.5271286596830513,
+            "support": 0.19305667472468444
+          },
+          "per_gpu_hour_total": 2.350844711640931
+        },
+        "sensitivity": [
+          {
+            "key": "utilization",
+            "label": "Utilization (hours sold)",
+            "unit": "fraction",
+            "base_value": 0.85,
+            "low_value": 0.6,
+            "high_value": 0.95,
+            "base_cost": 2.350844711640931,
+            "cost_at_low": 3.330363341491319,
+            "cost_at_high": 2.1033873735734647,
+            "range_basis": "range"
+          },
+          {
+            "key": "useful_life_years",
+            "label": "Useful life",
+            "unit": "years",
+            "base_value": 6.0,
+            "low_value": 4.0,
+            "high_value": 6.0,
+            "base_cost": 2.350844711640931,
+            "cost_at_low": 2.9022473836210207,
+            "cost_at_high": 2.350844711640931,
+            "range_basis": "range"
+          },
+          {
+            "key": "annual_support_fraction",
+            "label": "Support & ops / capex",
+            "unit": "fraction/year",
+            "base_value": 0.03,
+            "low_value": 0.01,
+            "high_value": 0.06,
+            "base_cost": 2.350844711640931,
+            "cost_at_low": 2.222140261824475,
+            "cost_at_high": 2.5439013863656155,
+            "range_basis": "range"
+          },
+          {
+            "key": "system_price_usd",
+            "label": "System price",
+            "unit": "USD",
+            "base_value": 3000000.0,
+            "low_value": 2800000.0,
+            "high_value": 3400000.0,
+            "base_cost": 2.350844711640931,
+            "cost_at_low": 2.243674551648968,
+            "cost_at_high": 2.565185031624857,
+            "range_basis": "range"
+          },
+          {
+            "key": "cost_of_capital",
+            "label": "Cost of capital",
+            "unit": "fraction/year",
+            "base_value": 0.0853,
+            "low_value": 0.059,
+            "high_value": 0.12,
+            "base_cost": 2.350844711640931,
+            "cost_at_low": 2.2409238396893483,
+            "cost_at_high": 2.5015606000388786,
+            "range_basis": "range"
+          },
+          {
+            "key": "colo_usd_per_kw_month",
+            "label": "Colocation rent",
+            "unit": "USD/kW/month",
+            "base_value": 196.25,
+            "low_value": 157.0,
+            "high_value": 235.5,
+            "base_cost": 2.350844711640931,
+            "cost_at_low": 2.2454189797043207,
+            "cost_at_high": 2.4562704435775413,
+            "range_basis": "±20%"
+          },
+          {
+            "key": "network_capex_fraction",
+            "label": "Network capex / server price",
+            "unit": "fraction",
+            "base_value": 0.1,
+            "low_value": 0.05,
+            "high_value": 0.2,
+            "base_cost": 2.350844711640931,
+            "cost_at_low": 2.2809511290374767,
+            "cost_at_high": 2.4906318768478393,
+            "range_basis": "range"
+          },
+          {
+            "key": "other_capex_fraction",
+            "label": "Other capex / server price",
+            "unit": "fraction",
+            "base_value": 0.05,
+            "low_value": 0.02,
+            "high_value": 0.1,
+            "base_cost": 2.350844711640931,
+            "cost_at_low": 2.3089085620788583,
+            "cost_at_high": 2.4207382942443854,
+            "range_basis": "range"
+          },
+          {
+            "key": "power_load_factor",
+            "label": "Average power draw / max",
+            "unit": "fraction",
+            "base_value": 0.8,
+            "low_value": 0.6,
+            "high_value": 0.95,
+            "base_cost": 2.350844711640931,
+            "cost_at_low": 2.296803798621323,
+            "cost_at_high": 2.3913753964056363,
+            "range_basis": "range"
+          },
+          {
+            "key": "residual_value_fraction",
+            "label": "Residual value",
+            "unit": "fraction",
+            "base_value": 0.0,
+            "low_value": 0.0,
+            "high_value": 0.1,
+            "base_cost": 2.350844711640931,
+            "cost_at_low": 2.350844711640931,
+            "cost_at_high": 2.264287586972173,
+            "range_basis": "range"
+          },
+          {
+            "key": "pue",
+            "label": "PUE",
+            "unit": "ratio",
+            "base_value": 1.54,
+            "low_value": 1.2320000000000002,
+            "high_value": 1.8479999999999999,
+            "base_cost": 2.350844711640931,
+            "cost_at_low": 2.3076119812252447,
+            "cost_at_high": 2.3940774420566173,
+            "range_basis": "±20%"
+          },
+          {
+            "key": "system_power_kw",
+            "label": "System power (max)",
+            "unit": "kW",
+            "base_value": 120.0,
+            "low_value": 120.0,
+            "high_value": 132.0,
+            "base_cost": 2.350844711640931,
+            "cost_at_low": 2.350844711640931,
+            "cost_at_high": 2.425173942817079,
+            "range_basis": "range"
+          },
+          {
+            "key": "electricity_usd_per_kwh",
+            "label": "Electricity price",
+            "unit": "USD/kWh",
+            "base_value": 0.08948333,
+            "low_value": 0.0829,
+            "high_value": 0.0977,
+            "base_cost": 2.350844711640931,
+            "cost_at_low": 2.3349414517193625,
+            "cost_at_high": 2.370693608582107,
+            "range_basis": "range"
+          }
+        ]
+      },
+      {
+        "id": "gb300-nvl72",
+        "name": "GB300 NVL72 rack",
+        "gpu": "NVIDIA GB300 (Blackwell Ultra)",
+        "cost": {
+          "capex_per_gpu": 79861.11111111112,
+          "annual_per_gpu": {
+            "depreciation": 13310.185185185188,
+            "financing": 4243.706763985431,
+            "power": 1810.748872548,
+            "colocation": 4415.625,
+            "support": 2395.833333333334
+          },
+          "annual_total_per_gpu": 26176.09915505195,
+          "opex_annual_per_gpu": 8622.207205881334,
+          "sold_hours_per_year": 7446.0,
+          "per_gpu_hour": {
+            "depreciation": 1.7875618030063374,
+            "financing": 0.5699310722516023,
+            "power": 0.2431841085882353,
+            "colocation": 0.5930197421434327,
+            "support": 0.32176112454114075
+          },
+          "per_gpu_hour_total": 3.515457850530748
+        },
+        "sensitivity": [
+          {
+            "key": "utilization",
+            "label": "Utilization (hours sold)",
+            "unit": "fraction",
+            "base_value": 0.85,
+            "low_value": 0.6,
+            "high_value": 0.95,
+            "base_cost": 3.515457850530748,
+            "cost_at_low": 4.98023195491856,
+            "cost_at_high": 3.1454096557380375,
+            "range_basis": "range"
+          },
+          {
+            "key": "useful_life_years",
+            "label": "Useful life",
+            "unit": "years",
+            "base_value": 6.0,
+            "low_value": 4.0,
+            "high_value": 6.0,
+            "base_cost": 3.515457850530748,
+            "cost_at_low": 4.434462303830898,
+            "cost_at_high": 3.515457850530748,
+            "range_basis": "range"
+          },
+          {
+            "key": "system_price_usd",
+            "label": "System price",
+            "unit": "USD",
+            "base_value": 5000000.0,
+            "low_value": 5000000.0,
+            "high_value": 6500000.0,
+            "base_cost": 3.515457850530748,
+            "cost_at_low": 3.515457850530748,
+            "cost_at_high": 4.319234050470472,
+            "range_basis": "range"
+          },
+          {
+            "key": "annual_support_fraction",
+            "label": "Support & ops / capex",
+            "unit": "fraction/year",
+            "base_value": 0.03,
+            "low_value": 0.01,
+            "high_value": 0.06,
+            "base_cost": 3.515457850530748,
+            "cost_at_low": 3.300950434169988,
+            "cost_at_high": 3.837218975071889,
+            "range_basis": "range"
+          },
+          {
+            "key": "cost_of_capital",
+            "label": "Cost of capital",
+            "unit": "fraction/year",
+            "base_value": 0.0853,
+            "low_value": 0.059,
+            "high_value": 0.12,
+            "base_cost": 3.515457850530748,
+            "cost_at_low": 3.3322563972781096,
+            "cost_at_high": 3.766650997860661,
+            "range_basis": "range"
+          },
+          {
+            "key": "network_capex_fraction",
+            "label": "Network capex / server price",
+            "unit": "fraction",
+            "base_value": 0.1,
+            "low_value": 0.05,
+            "high_value": 0.2,
+            "base_cost": 3.515457850530748,
+            "cost_at_low": 3.3989685461916572,
+            "cost_at_high": 3.7484364592089285,
+            "range_basis": "range"
+          },
+          {
+            "key": "system_power_kw",
+            "label": "System power (max)",
+            "unit": "kW",
+            "base_value": 135.0,
+            "low_value": 108.0,
+            "high_value": 162.0,
+            "base_cost": 3.515457850530748,
+            "cost_at_low": 3.3482170803844147,
+            "cost_at_high": 3.682698620677082,
+            "range_basis": "±20%"
+          },
+          {
+            "key": "colo_usd_per_kw_month",
+            "label": "Colocation rent",
+            "unit": "USD/kW/month",
+            "base_value": 196.25,
+            "low_value": 157.0,
+            "high_value": 235.5,
+            "base_cost": 3.515457850530748,
+            "cost_at_low": 3.3968539021020616,
+            "cost_at_high": 3.6340617989594346,
+            "range_basis": "±20%"
+          },
+          {
+            "key": "other_capex_fraction",
+            "label": "Other capex / server price",
+            "unit": "fraction",
+            "base_value": 0.05,
+            "low_value": 0.02,
+            "high_value": 0.1,
+            "base_cost": 3.515457850530748,
+            "cost_at_low": 3.4455642679272938,
+            "cost_at_high": 3.631947154869838,
+            "range_basis": "range"
+          },
+          {
+            "key": "residual_value_fraction",
+            "label": "Residual value",
+            "unit": "fraction",
+            "base_value": 0.0,
+            "low_value": 0.0,
+            "high_value": 0.1,
+            "base_cost": 3.515457850530748,
+            "cost_at_low": 3.515457850530748,
+            "cost_at_high": 3.3711959760828183,
+            "range_basis": "range"
+          },
+          {
+            "key": "power_load_factor",
+            "label": "Average power draw / max",
+            "unit": "fraction",
+            "base_value": 0.8,
+            "low_value": 0.6,
+            "high_value": 0.95,
+            "base_cost": 3.515457850530748,
+            "cost_at_low": 3.4546618233836894,
+            "cost_at_high": 3.5610548708910423,
+            "range_basis": "range"
+          },
+          {
+            "key": "pue",
+            "label": "PUE",
+            "unit": "ratio",
+            "base_value": 1.54,
+            "low_value": 1.2320000000000002,
+            "high_value": 1.8479999999999999,
+            "base_cost": 3.515457850530748,
+            "cost_at_low": 3.466821028813101,
+            "cost_at_high": 3.5640946722483955,
+            "range_basis": "±20%"
+          },
+          {
+            "key": "electricity_usd_per_kwh",
+            "label": "Electricity price",
+            "unit": "USD/kWh",
+            "base_value": 0.08948333,
+            "low_value": 0.0829,
+            "high_value": 0.0977,
+            "base_cost": 3.515457850530748,
+            "cost_at_low": 3.497566683118984,
+            "cost_at_high": 3.5377878595895718,
+            "range_basis": "range"
+          }
+        ]
+      }
+    ],
+    "rentals": [
+      {
+        "provider": "Lambda",
+        "system": "hgx-h100",
+        "term": "on-demand",
+        "quoted_usd_per_hour": 4.59,
+        "quoted_per": "gpu",
+        "gpus_per_instance": 8,
+        "source": {
+          "title": "Lambda: Rent NVIDIA GPUs on demand",
+          "url": "https://lambda.ai/instances",
+          "accessed": "2026-12-01",
+          "note": "NVIDIA HGX H100, 8x GPU instance, $4.59 per GPU per hour."
+        },
+        "economics": {
+          "usd_per_gpu_hour": 4.59,
+          "cost_per_gpu_hour": 1.5090367724270113,
+          "gross_margin": 0.6712338186433526,
+          "breakeven_utilization": 0.27945125415315025,
+          "payback_months": 11.558377406109999
+        }
+      },
+      {
+        "provider": "CoreWeave",
+        "system": "hgx-h100",
+        "term": "on-demand",
+        "quoted_usd_per_hour": 64.56,
+        "quoted_per": "instance",
+        "gpus_per_instance": 8,
+        "source": {
+          "title": "CoreWeave Cloud Pricing",
+          "url": "https://www.coreweave.com/pricing",
+          "accessed": "2026-12-01",
+          "note": "NVIDIA HGX H100, 8 GPUs, $64.56 per hour on demand."
+        },
+        "economics": {
+          "usd_per_gpu_hour": 8.07,
+          "cost_per_gpu_hour": 1.5090367724270113,
+          "gross_margin": 0.8130065957339515,
+          "breakeven_utilization": 0.1589443936261412,
+          "payback_months": 6.114314003494363
+        }
+      },
+      {
+        "provider": "Lambda",
+        "system": "hgx-b200",
+        "term": "on-demand",
+        "quoted_usd_per_hour": 7.69,
+        "quoted_per": "gpu",
+        "gpus_per_instance": 8,
+        "source": {
+          "title": "Lambda: Rent NVIDIA GPUs on demand",
+          "url": "https://lambda.ai/instances",
+          "accessed": "2026-12-01",
+          "note": "NVIDIA HGX B200, 8x GPU instance, $7.69 per GPU per hour."
+        },
+        "economics": {
+          "usd_per_gpu_hour": 7.69,
+          "cost_per_gpu_hour": 2.798583742214103,
+          "gross_margin": 0.6360749359929645,
+          "breakeven_utilization": 0.30933630440598014,
+          "payback_months": 14.452123629623504
+        }
+      },
+      {
+        "provider": "CoreWeave",
+        "system": "hgx-b200",
+        "term": "on-demand",
+        "quoted_usd_per_hour": 115.04,
+        "quoted_per": "instance",
+        "gpus_per_instance": 8,
+        "source": {
+          "title": "CoreWeave Cloud Pricing",
+          "url": "https://www.coreweave.com/pricing",
+          "accessed": "2026-12-01",
+          "note": "NVIDIA HGX B200, 8 GPUs, $115.04 per hour on demand."
+        },
+        "economics": {
+          "usd_per_gpu_hour": 14.38,
+          "cost_per_gpu_hour": 2.798583742214103,
+          "gross_margin": 0.8053836062438037,
+          "breakeven_utilization": 0.16542393469276687,
+          "payback_months": 7.20573262028532
+        }
+      },
+      {
+        "provider": "CoreWeave",
+        "system": "gb200-nvl72",
+        "term": "on-demand",
+        "quoted_usd_per_hour": 55.08,
+        "quoted_per": "instance",
+        "gpus_per_instance": 4,
+        "source": {
+          "title": "CoreWeave Cloud Pricing",
+          "url": "https://www.coreweave.com/pricing",
+          "accessed": "2026-12-01",
+          "note": "NVIDIA GB200 NVL72, $55.08 per hour on demand. The page's footnote: each instance is 2 GB200 Superchips, each with 1 Grace CPU and 2 Blackwell GPUs, so 4 GPUs."
+        },
+        "economics": {
+          "usd_per_gpu_hour": 13.77,
+          "cost_per_gpu_hour": 2.350844711640931,
+          "gross_margin": 0.8292777987188866,
+          "breakeven_utilization": 0.14511387108894636,
+          "payback_months": 6.017201948888769
+        }
+      }
+    ],
+    "benchmarks": [
+      {
+        "id": "datagravity-gb300",
+        "system": "gb300-nvl72",
+        "low_usd_per_gpu_hour": 2.6,
+        "high_usd_per_gpu_hour": 2.9,
+        "utilization": [
+          0.8,
+          0.9
+        ],
+        "tolerance": 0.15,
+        "source": {
+          "title": "Data Gravity: How Much Does an NVIDIA NVL72 Cost? (Aug 31 2026)",
+          "url": "https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost",
+          "accessed": "2026-12-01",
+          "note": "\"~$5.0M to buy a GB300 NVL72, ~$5.7M to deploy, $240-410K a year to run, and $2.6-2.9 per utilized GPU-hour at 80-90% utilization.\" Built from purchase orders and analyst teardowns."
+        },
+        "model_low": 3.320154636612373,
+        "model_high": 3.73517396618892,
+        "model_ex_financing_low": 2.781886401708082,
+        "model_ex_financing_high": 3.1296222019215922,
+        "agrees": true,
+        "agrees_ex_financing": true
+      }
+    ]
+  },
+  "previous": null,
+  "checks": [
+    {
+      "id": "input.units",
+      "family": "input.units",
+      "status": "pass",
+      "message": "23 units checked",
+      "acknowledged": null
+    },
+    {
+      "id": "input.bounds",
+      "family": "input.bounds",
+      "status": "pass",
+      "message": "23 values checked",
+      "acknowledged": null
+    },
+    {
+      "id": "input.ranges",
+      "family": "input.ranges",
+      "status": "pass",
+      "message": "13 ranges checked",
+      "acknowledged": null
+    },
+    {
+      "id": "input.derivations",
+      "family": "input.derivations",
+      "status": "pass",
+      "message": "2 derived values checked",
+      "acknowledged": null
+    },
+    {
+      "id": "input.sources",
+      "family": "input.sources",
+      "status": "pass",
+      "message": "29 inputs checked",
+      "acknowledged": null
+    },
+    {
+      "id": "input.staleness",
+      "family": "input.staleness",
+      "status": "pass",
+      "message": "25 source dates checked",
+      "acknowledged": null
+    },
+    {
+      "id": "rental.references",
+      "family": "rental.references",
+      "status": "pass",
+      "message": "5 quotes checked",
+      "acknowledged": null
+    },
+    {
+      "id": "rental.bounds",
+      "family": "rental.bounds",
+      "status": "pass",
+      "message": "5 prices checked",
+      "acknowledged": null
+    },
+    {
+      "id": "rental.spread.hgx-b200",
+      "family": "rental.spread",
+      "status": "warn",
+      "message": "providers disagree by 1.87x (Lambda $7.69, CoreWeave $14.38)",
+      "acknowledged": "Same gap as for H100: CoreWeave lists B200 well above Lambda. Both prices were confirmed on the providers' pages on 2026-12-01."
+    },
+    {
+      "id": "rental.spread.hgx-h100",
+      "family": "rental.spread",
+      "status": "warn",
+      "message": "providers disagree by 1.76x (Lambda $4.59, CoreWeave $8.07)",
+      "acknowledged": "CoreWeave's on-demand list price is well above Lambda's for every GPU both sell. Both prices were confirmed on the providers' pages on 2026-12-01, and the dashboard shows both."
+    },
+    {
+      "id": "output.sum",
+      "family": "output.sum",
+      "status": "pass",
+      "message": "4 systems checked",
+      "acknowledged": null
+    },
+    {
+      "id": "output.positive",
+      "family": "output.positive",
+      "status": "pass",
+      "message": "4 systems checked",
+      "acknowledged": null
+    },
+    {
+      "id": "output.bounds",
+      "family": "output.bounds",
+      "status": "pass",
+      "message": "4 systems checked",
+      "acknowledged": null
+    },
+    {
+      "id": "output.monotonic",
+      "family": "output.monotonic",
+      "status": "pass",
+      "message": "52 input directions checked",
+      "acknowledged": null
+    },
+    {
+      "id": "benchmark",
+      "family": "benchmark",
+      "status": "pass",
+      "message": "1 benchmark checked",
+      "acknowledged": null
+    }
+  ]
+}

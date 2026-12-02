@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+build/
+
+# dashboard
+dashboard/node_modules/
+dashboard/.next/
+dashboard/out/
+dashboard/coverage/
+dashboard/next-env.d.ts
+dashboard/*.tsbuildinfo
+.hypothesis/

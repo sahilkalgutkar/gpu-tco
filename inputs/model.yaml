@@ -1,0 +1,28 @@
+# Release metadata. A release is the set of inputs plus the outputs built from them; the
+# dashboard only ever shows a release that passed `gputco check`.
+
+version: 2026.12.0
+as_of: 2026-12-01
+methodology_version: 1
+
+# Sources accessed longer ago than this, relative to as_of, raise a staleness warning.
+stale_after_days: 120
+
+# Between two releases, an output that moves more than this needs a documented reason: a
+# changed input listed in `changes`, or a methodology_version bump.
+max_unexplained_move: 0.005
+
+# Every input whose value differs from the previous release has to appear here.
+changes: []
+
+# Warnings reviewed by a person and accepted for this release. A warning that is not listed
+# blocks `gputco release`.
+acknowledged:
+  - check: rental.spread.hgx-h100
+    reason: >-
+      CoreWeave's on-demand list price is well above Lambda's for every GPU both sell. Both
+      prices were confirmed on the providers' pages on 2026-12-01, and the dashboard shows both.
+  - check: rental.spread.hgx-b200
+    reason: >-
+      Same gap as for H100: CoreWeave lists B200 well above Lambda. Both prices were confirmed
+      on the providers' pages on 2026-12-01.

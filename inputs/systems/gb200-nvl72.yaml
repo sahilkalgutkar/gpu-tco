@@ -1,0 +1,38 @@
+id: gb200-nvl72
+name: GB200 NVL72 rack
+gpu: NVIDIA GB200 (Blackwell)
+vendor: NVIDIA
+order: 3
+gpus_per_system:
+  value: 72
+  unit: count
+  confidence: quoted
+  sources:
+    - title: "NVIDIA GB200 NVL72"
+      url: https://www.nvidia.com/en-us/data-center/gb200-nvl72/
+      accessed: 2026-12-01
+      note: "72 Blackwell GPUs and 36 Grace CPUs in one NVLink domain."
+system_price_usd:
+  value: 3000000
+  unit: USD
+  confidence: estimate
+  range: [2800000, 3400000]
+  sources:
+    - title: "Data Gravity: How Much Does an NVIDIA NVL72 Cost? (Aug 31 2026)"
+      url: https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost
+      accessed: 2026-12-01
+      note: >-
+        The article cites Barron's (~$3M per GB200 NVL72 rack) and Tom's Hardware ($2.8-3.4M
+        depending on configuration). I have not read those two sources directly.
+system_power_kw:
+  value: 120
+  unit: kW
+  confidence: quoted
+  range: [120, 132]
+  sources:
+    - title: "NVIDIA DGX GB Rack Scale Systems User Guide: Hardware"
+      url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html
+      accessed: 2026-12-01
+      note: >-
+        "The rack power consumption is approximately 120kW." OEM datasheets quote up to 132 kW
+        (HPE, Supermicro), which is the top of the range.

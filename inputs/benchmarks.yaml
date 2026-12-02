@@ -1,0 +1,20 @@
+# Independent published estimates of cost per GPU-hour. The reconciliation check recomputes the
+# model at the benchmark's stated utilization and warns when the two disagree by more than
+# `tolerance`. A disagreement is not an error by itself: the check reports how much of the gap
+# financing explains, and the release notes have to say why the rest is acceptable.
+
+benchmarks:
+  - id: datagravity-gb300
+    system: gb300-nvl72
+    low_usd_per_gpu_hour: 2.6
+    high_usd_per_gpu_hour: 2.9
+    utilization: [0.80, 0.90]
+    tolerance: 0.15
+    source:
+      title: "Data Gravity: How Much Does an NVIDIA NVL72 Cost? (Aug 31 2026)"
+      url: https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost
+      accessed: 2026-12-01
+      note: >-
+        "~$5.0M to buy a GB300 NVL72, ~$5.7M to deploy, $240-410K a year to run, and $2.6-2.9
+        per utilized GPU-hour at 80-90% utilization." Built from purchase orders and analyst
+        teardowns.

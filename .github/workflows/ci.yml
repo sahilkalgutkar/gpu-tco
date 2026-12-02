@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e '.[dev]'
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q --cov=gputco --cov-report=term-missing:skip-covered
+      - name: Every check passes, and every warning has a written reason
+        run: gputco check --strict
+      - name: Seeded mistakes are caught by the right checks
+        run: scripts/demo.sh
+      - name: The dashboard's data matches the inputs
+        run: |
+          gputco build --out dashboard/data/release.json --check
+          gputco vectors --check
+
+  dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - name: Tests, including the TypeScript model against the Python test vectors
+        run: npm test
+      - run: npm run build

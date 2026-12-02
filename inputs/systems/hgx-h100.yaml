@@ -1,0 +1,36 @@
+id: hgx-h100
+name: HGX H100 8-GPU server
+gpu: NVIDIA H100 SXM
+vendor: NVIDIA
+order: 1
+gpus_per_system:
+  value: 8
+  unit: count
+  confidence: quoted
+  sources:
+    - title: "NVIDIA DGX H100/H200 User Guide: Introduction"
+      url: https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html
+      accessed: 2026-12-01
+system_price_usd:
+  value: 195000
+  unit: USD
+  confidence: estimate
+  sources:
+    - title: "American Compute: HGX H100 server value (Oct 2026)"
+      url: https://www.amcompute.com/gpu-server-values/h100
+      accessed: 2026-12-01
+      note: >-
+        $195,000 per node ($24,400 per GPU) in October 2026, against an orderly liquidation
+        value of $173,000. NVIDIA publishes no list price, and H100 prices have fallen since
+        launch, so this is today's cost of a node rather than what 2023 buyers paid.
+system_power_kw:
+  value: 10.2
+  unit: kW
+  confidence: quoted
+  sources:
+    - title: "NVIDIA DGX H100/H200 User Guide: Introduction"
+      url: https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html
+      accessed: 2026-12-01
+      note: >-
+        10.2 kW max for DGX H100. OEM HGX H100 servers use the same baseboard; their
+        nameplates vary with CPUs and fans.

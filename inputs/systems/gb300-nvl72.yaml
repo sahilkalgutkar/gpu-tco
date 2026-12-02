@@ -1,0 +1,37 @@
+id: gb300-nvl72
+name: GB300 NVL72 rack
+gpu: NVIDIA GB300 (Blackwell Ultra)
+vendor: NVIDIA
+order: 4
+gpus_per_system:
+  value: 72
+  unit: count
+  confidence: quoted
+  sources:
+    - title: "Data Gravity: How Much Does an NVIDIA NVL72 Cost? (Aug 31 2026)"
+      url: https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost
+      accessed: 2026-12-01
+      note: "72 Blackwell Ultra GPUs and 36 Grace CPUs per rack."
+system_price_usd:
+  value: 5000000
+  unit: USD
+  confidence: estimate
+  range: [5000000, 6500000]
+  sources:
+    - title: "Data Gravity: How Much Does an NVIDIA NVL72 Cost? (Aug 31 2026)"
+      url: https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost
+      accessed: 2026-12-01
+      note: >-
+        Just under $5.0M from recent GB300 NVL72 purchase orders the author reviewed (without
+        an in-rack CDU, which adds ~$32K). Media reports of $6-6.5M set the top of the range.
+system_power_kw:
+  value: 135
+  unit: kW
+  confidence: estimate
+  sources:
+    - title: "Spheron: NVIDIA MGX 1.2 explained, citing Lenovo's GB300 NVL72 product guide"
+      url: https://www.spheron.network/blog/nvidia-mgx-1-2-explained-what-250kw-open-racks-mean-for-gb300/
+      accessed: 2026-12-01
+      note: >-
+        135 kW TDP with workload peaks to 155 kW, per Lenovo's product guide as quoted by
+        Spheron. Secondary source: replace with an NVIDIA or OEM figure when one is published.

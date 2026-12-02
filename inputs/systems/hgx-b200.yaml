@@ -1,0 +1,35 @@
+id: hgx-b200
+name: HGX B200 8-GPU server
+gpu: NVIDIA B200
+vendor: NVIDIA
+order: 2
+gpus_per_system:
+  value: 8
+  unit: count
+  confidence: quoted
+  sources:
+    - title: "NVIDIA DGX B200"
+      url: https://www.nvidia.com/en-us/data-center/dgx-b200/
+      accessed: 2026-12-01
+system_price_usd:
+  value: 415000
+  unit: USD
+  confidence: estimate
+  range: [360000, 470000]
+  sources:
+    - title: "American Compute: HGX B200 server value and residual value (Oct 2026)"
+      url: https://www.amcompute.com/gpu-server-values/b200
+      accessed: 2026-12-01
+      note: >-
+        $360K-$470K new (October 2026 Rack Report, data through August 2026); the model uses the
+        midpoint. Whole node in a standard configuration: CPUs, memory, storage, node NICs.
+        No fabric, racks, installation or support, which the global capex fractions add.
+system_power_kw:
+  value: 14.3
+  unit: kW
+  confidence: quoted
+  sources:
+    - title: "NVIDIA DGX B200"
+      url: https://www.nvidia.com/en-us/data-center/dgx-b200/
+      accessed: 2026-12-01
+      note: "System Power Usage ~14.3 kW max."

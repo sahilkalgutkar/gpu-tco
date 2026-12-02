@@ -1,0 +1,171 @@
+# Inputs shared by every system in the model.
+#
+# Every input carries its unit, a confidence level and at least one source:
+#   quoted      the number appears on the cited page
+#   estimate    derived from cited numbers, or a published estimate rather than a list price
+#   assumption  my judgement; the note says why, and the sensitivity table says how much it matters
+#
+# `range` is what the sensitivity analysis swings the input across. Without one, it uses ±20%.
+# Inputs with `observations` and `derive` are recomputed from those observations, and the
+# `value` written here has to match (a check fails if someone edits one and not the other).
+
+electricity_usd_per_kwh:
+  value: 0.08948333
+  unit: USD/kWh
+  confidence: quoted
+  observations:
+    - {label: 2025-10, value: 8.53}
+    - {label: 2025-11, value: 8.29}
+    - {label: 2025-12, value: 8.40}
+    - {label: 2026-01, value: 9.29}
+    - {label: 2026-02, value: 8.94}
+    - {label: 2026-03, value: 8.56}
+    - {label: 2026-04, value: 8.60}
+    - {label: 2026-05, value: 8.68}
+    - {label: 2026-06, value: 9.16}
+    - {label: 2026-07, value: 9.77}
+    - {label: 2026-08, value: 9.64}
+    - {label: 2026-09, value: 9.52}
+  derive: {op: mean, scale: 0.01}
+  range: [0.0829, 0.0977]
+  sources:
+    - title: "EIA Electric Power Monthly, Table 5.3: Average Price of Electricity to Ultimate Customers, industrial sector"
+      url: https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_03
+      accessed: 2026-12-01
+      note: >-
+        US industrial average, cents/kWh, the twelve most recent months (Oct 2025 to Sep 2026).
+        The mean smooths out the summer peak. The range is the lowest and highest month,
+        not the spread between states, which is much wider.
+
+pue:
+  value: 1.54
+  unit: ratio
+  confidence: quoted
+  sources:
+    - title: "Uptime Institute Global Data Center Survey 2025"
+      url: https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2025
+      accessed: 2026-12-01
+      note: >-
+        Global average annual PUE, flat at 1.54 for the sixth year running. It averages every
+        facility age and size, so it is conservative for a new liquid-cooled AI hall.
+
+power_load_factor:
+  value: 0.80
+  unit: fraction
+  confidence: assumption
+  range: [0.60, 0.95]
+  sources:
+    - title: "Assumption"
+      note: >-
+        Average draw as a share of the datasheet maximum. Training runs sit close to the cap;
+        inference and idle hours draw less. I found no public fleet-wide measurement.
+
+colo_usd_per_kw_month:
+  value: 196.25
+  unit: USD/kW/month
+  confidence: quoted
+  sources:
+    - title: "CBRE North America Data Center Trends H2 2025"
+      url: https://www.cbre.com/insights/books/north-america-data-center-trends-h2-2025
+      accessed: 2026-12-01
+      note: >-
+        Average asking rate for a 250-500 kW wholesale requirement in primary markets, up 6.6%
+        year on year. The same page also gives $195.94 (+6.5%) in another section; the model
+        uses the headline figure and the difference moves cost by well under a cent.
+        Charged on provisioned IT kW, so it applies to the datasheet maximum, not average draw.
+
+cost_of_capital:
+  value: 0.0853
+  unit: fraction/year
+  confidence: estimate
+  observations:
+    - {label: "SOFR, 2026-11-30", value: 4.03}
+    - {label: "CoreWeave DDTL 5.0 spread", value: 4.50}
+  derive: {op: sum, scale: 0.01}
+  range: [0.059, 0.12]
+  sources:
+    - title: "Federal Reserve Bank of New York: Secured Overnight Financing Rate"
+      url: https://www.newyorkfed.org/markets/reference-rates/sofr
+      accessed: 2026-12-01
+      note: "SOFR was 4.03% on 2026-11-30."
+    - title: "CoreWeave closes $3.1 billion loan facility (DDTL 5.0), May 18 2026"
+      url: https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-3-1-Billion-Loan-Facility-Expanding-Access-to-Public-Markets-for-GPU-Backed-Financing/default.aspx
+      accessed: 2026-12-01
+      note: >-
+        GPU-backed delayed draw term loan priced at SOFR + 4.50%, ~5.5 year maturity, rated
+        Ba2/BB+. The low end of the range is CoreWeave's investment-grade fixed tranche (~5.9%,
+        backed by a Meta contract); the high end is an unrated borrower.
+
+useful_life_years:
+  value: 6
+  unit: years
+  confidence: quoted
+  range: [4, 6]
+  sources:
+    - title: "Wccftech: CoreWeave depreciates its GPUs over 6 years, Nebius over 4"
+      url: https://wccftech.com/coreweave-crwv-depreciates-its-gpus-over-6-years-while-its-competitor-nebius-uses-a-4-year-depreciation-period
+      accessed: 2026-12-01
+      note: >-
+        CoreWeave extended the accounting life of its computing equipment from five to six years
+        from January 2023; Nebius uses four. The range runs from Nebius to CoreWeave. Whether a
+        GPU earns its keep for six years is the most argued-over number in the model.
+
+residual_value_fraction:
+  value: 0.0
+  unit: fraction
+  confidence: assumption
+  range: [0.0, 0.10]
+  sources:
+    - title: "American Compute: HGX H100 server value (Oct 2026)"
+      url: https://www.amcompute.com/gpu-server-values/h100
+      accessed: 2026-12-01
+      note: >-
+        Resale value at the end of the useful life, as a share of the price new. American
+        Compute puts an H100 server at 2-6% of its price new after three years (16-46% for
+        B200, which has no used sales yet). After six years, zero is the cautious choice.
+
+network_capex_fraction:
+  value: 0.10
+  unit: fraction
+  confidence: assumption
+  range: [0.05, 0.20]
+  sources:
+    - title: "Assumption"
+      note: >-
+        Scale-out fabric (InfiniBand or Ethernet switches, optics, cabling) as a share of the
+        server price. The server prices below exclude the fabric. Rail-optimised 800G fabrics
+        sit at the high end of the range.
+
+other_capex_fraction:
+  value: 0.05
+  unit: fraction
+  confidence: assumption
+  range: [0.02, 0.10]
+  sources:
+    - title: "Assumption"
+      note: >-
+        Installation, racks and PDUs, storage share and spares. Data Gravity's GB300 NVL72
+        estimate goes from ~$5.0M to buy to ~$5.7M to deploy (+14%), which is close to
+        network + other here (+15%).
+
+annual_support_fraction:
+  value: 0.03
+  unit: fraction/year
+  confidence: assumption
+  range: [0.01, 0.06]
+  sources:
+    - title: "Assumption"
+      note: >-
+        Hardware support contracts, software licences and operations staff per year, as a share
+        of capex.
+
+utilization:
+  value: 0.85
+  unit: fraction
+  confidence: assumption
+  range: [0.60, 0.95]
+  sources:
+    - title: "Assumption"
+      note: >-
+        Share of hours a GPU is sold. The model divides annual cost by sold hours, so this is
+        the input that turns a cost of owning into a price floor.

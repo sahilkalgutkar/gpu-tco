@@ -1,0 +1,67 @@
+# Public on-demand rental prices, copied from each provider's pricing page on the date given.
+# `quoted_per` says whether the page quotes per GPU-hour or per instance-hour; the model
+# converts to per GPU-hour. On-demand list prices are the ceiling: committed contracts are
+# cheaper and not public.
+
+quotes:
+  - provider: Lambda
+    system: hgx-h100
+    term: on-demand
+    quoted_usd_per_hour: 4.59
+    quoted_per: gpu
+    gpus_per_instance: 8
+    source:
+      title: "Lambda: Rent NVIDIA GPUs on demand"
+      url: https://lambda.ai/instances
+      accessed: 2026-12-01
+      note: "NVIDIA HGX H100, 8x GPU instance, $4.59 per GPU per hour."
+
+  - provider: CoreWeave
+    system: hgx-h100
+    term: on-demand
+    quoted_usd_per_hour: 64.56
+    quoted_per: instance
+    gpus_per_instance: 8
+    source:
+      title: "CoreWeave Cloud Pricing"
+      url: https://www.coreweave.com/pricing
+      accessed: 2026-12-01
+      note: "NVIDIA HGX H100, 8 GPUs, $64.56 per hour on demand."
+
+  - provider: Lambda
+    system: hgx-b200
+    term: on-demand
+    quoted_usd_per_hour: 7.69
+    quoted_per: gpu
+    gpus_per_instance: 8
+    source:
+      title: "Lambda: Rent NVIDIA GPUs on demand"
+      url: https://lambda.ai/instances
+      accessed: 2026-12-01
+      note: "NVIDIA HGX B200, 8x GPU instance, $7.69 per GPU per hour."
+
+  - provider: CoreWeave
+    system: hgx-b200
+    term: on-demand
+    quoted_usd_per_hour: 115.04
+    quoted_per: instance
+    gpus_per_instance: 8
+    source:
+      title: "CoreWeave Cloud Pricing"
+      url: https://www.coreweave.com/pricing
+      accessed: 2026-12-01
+      note: "NVIDIA HGX B200, 8 GPUs, $115.04 per hour on demand."
+
+  - provider: CoreWeave
+    system: gb200-nvl72
+    term: on-demand
+    quoted_usd_per_hour: 55.08
+    quoted_per: instance
+    gpus_per_instance: 4
+    source:
+      title: "CoreWeave Cloud Pricing"
+      url: https://www.coreweave.com/pricing
+      accessed: 2026-12-01
+      note: >-
+        NVIDIA GB200 NVL72, $55.08 per hour on demand. The page's footnote: each instance is
+        2 GB200 Superchips, each with 1 Grace CPU and 2 Blackwell GPUs, so 4 GPUs.
